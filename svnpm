@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+case "$1" in
+	ref|refresh)
+		shift; apt update "$@" ;;
+	up|update)
+		shift; apt upgrade "$@" ;;
+	dup|dist-upgrade)
+		shift; apt full-upgrade "$@" ;;
+	in|install)
+		shift; apt install "$@" ;;
+	rm|remove)
+		shift; apt remove "$@" ;;
+	se|search)
+		shift; apt search "$@" ;;
+	if|info)
+		shift; apt show "$@" ;;
+	help)
+		echo " ________";;	
+	*)
+		echo "No command found: '$1'"; exit 1 ;;
+esac
